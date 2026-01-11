@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: property_listings_postgres
+    environment:
+      POSTGRES_DB: property_listings_db
+      POSTGRES_USER: property_user
+      POSTGRES_PASSWORD: property_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:latest
+    container_name: property_listings_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:
+  redis_data:

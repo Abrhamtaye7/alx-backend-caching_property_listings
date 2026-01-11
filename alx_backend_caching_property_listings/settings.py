@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -80,11 +81,11 @@ WSGI_APPLICATION = 'alx_backend_caching_property_listings.wsgi.application'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "property_listings_db",
-        "USER": "property_user",
-        "PASSWORD": "property_password",
-        "HOST": "localhost",
-        "PORT": "5433",
+        "NAME": os.getenv("POSTGRES_DB", "property_listings_db"),
+        "USER": os.getenv("POSTGRES_USER", "property_user"),
+        "PASSWORD": os.getenv("POSTGRES_PASSWORD", "property_password"),
+        "HOST": os.getenv("POSTGRES_HOST", "localhost"),
+        "PORT": os.getenv("POSTGRES_PORT", "5432"),  # default has "5432"
     }
 }
 # Cache
